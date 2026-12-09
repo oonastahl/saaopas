@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f7f3" />
+    <title>Ulkoilusää – suunnittele päiväsi sään mukaan</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#alku" aria-label="Ulkoilusää, etusivu"><span>Sääopas</span></a>
+      <nav aria-label="Päänavigaatio"><a href="#ennuste">Ennuste</a><a href="#tietoa">Tietoa</a></nav>
+    </header>
+    <main id="alku">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">Pieni sääopas ulkoiluun</p>
+        <h1 id="page-title">Mitä ulkona kannattaa tehdä?</h1>
+        <p>Hae paikkakunta ja katso, miltä seuraavat päivät näyttävät.</p>
+        <form id="search-form" role="search">
+          <label for="place">Paikkakunta</label>
+          <div class="search-row">
+            <input id="place" name="place" type="search" value="Helsinki" placeholder="Esim. Tampere" required autocomplete="off" />
+            <button type="submit">Hae sää</button>
+          </div>
+        </form>
+      </section>
+      <section id="ennuste" class="forecast" aria-labelledby="forecast-heading">
+        <div class="section-heading"><div><p class="eyebrow">Viiden päivän näkymä</p><h2 id="forecast-heading">Sää paikkakunnalla</h2></div></div>
+        <p id="status" class="status" role="status" aria-live="polite">Haetaan säätietoja…</p>
+        <div id="results" class="results" aria-busy="true"></div>
+      </section>
+      <section id="tietoa" class="about" aria-labelledby="about-heading">
+        <h2 id="about-heading">Päätä itse, mikä sää sopii sinulle</h2>
+        <p>Ennuste auttaa suunnittelemaan ulkoilua. Tarkista tarvittaessa myös paikallinen varoitustilanne ennen lähtöä.</p>
+      </section>
+    </main>
+    <footer><span>Ulkoilusää</span><span>Säätiedot: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></span></footer>
+  </body>
+</html>
